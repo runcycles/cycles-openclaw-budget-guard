@@ -1,5 +1,11 @@
 # cycles-openclaw-budget-guard — Plugin Audit
 
+## 2026-12-27 — Vitest and semver security updates
+
+Vitest and its coverage provider move from 4.1.11 to 4.1.12, which updates `@vitest/mocker` past GHSA-qxg6-89mg-rqv8 and GHSA-xp26-3454-mjgp; their minimum is now `^4.1.12`. semver moves from 7.7.4 to 7.8.6 (GHSA-rfgr-cjwv-66j6). The lockfile also picks up Vite 8.4.6 and Rolldown 1.6.0. Vitest stays on 4.x because 5.x excludes the Node 20 test target.
+
+Development dependencies only; source, published runtime dependencies and YAML protocol behavior are unchanged. `npm audit` reports 0 vulnerabilities.
+
 ## 2026-11-22 — Dependabot dependency review
 
 PR #193 pinned the Scorecard workflow to upstream v2.6.0 (commit `23f22cd`). PRs #194 and #195 were declined. Vitest 5.1.1 and its matching coverage provider require a newer Node version than the plugin’s Node 20 test target.
